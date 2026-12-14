@@ -2,11 +2,11 @@
 #!/usr/bin/env python3
 
 class Song:
-    # Class attributes
     count = 0
     genres = []
     artists = []
     genre_count = {}
+    artists_count = {}
     artist_count = {}
 
     def __init__(self, name, artist, genre):
@@ -14,7 +14,6 @@ class Song:
         self.artist = artist
         self.genre = genre
 
-        # Update class attributes whenever a Song is created
         Song.add_song_to_count()
         Song.add_to_genres(genre)
         Song.add_to_artists(artist)
@@ -44,7 +43,10 @@ class Song:
 
     @classmethod
     def add_to_artists_count(cls, artist):
-        if artist not in cls.artist_count:
-            cls.artist_count[artist] = 1
+        if artist not in cls.artists_count:
+            cls.artists_count[artist] = 1
         else:
-            cls.artist_count[artist] += 1
+            cls.artists_count[artist] += 1
+
+        # Keep both attribute names synchronized
+        cls.artist_count = cls.artists_count
