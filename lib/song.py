@@ -14,12 +14,12 @@ class Song:
         self.artist = artist
         self.genre = genre
 
-        # Update class-level records whenever a song is created
+        # Update class attributes whenever a Song is created
         Song.add_song_to_count()
         Song.add_to_genres(genre)
         Song.add_to_artists(artist)
         Song.add_to_genre_count(genre)
-        Song.add_to_artist_count(artist)
+        Song.add_to_artists_count(artist)
 
     @classmethod
     def add_song_to_count(cls):
@@ -43,7 +43,7 @@ class Song:
             cls.genre_count[genre] += 1
 
     @classmethod
-    def add_to_artist_count(cls, artist):
+    def add_to_artists_count(cls, artist):
         if artist not in cls.artist_count:
             cls.artist_count[artist] = 1
         else:
